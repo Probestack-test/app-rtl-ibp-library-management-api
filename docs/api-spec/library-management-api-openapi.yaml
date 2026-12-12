@@ -1,0 +1,595 @@
+openapi: 3.0.3
+info:
+  description: "Sample API design specification for managing books, members, and library\
+    \ loans. Includes CRUD operations, validation, pagination, and standard error\
+    \ responses."
+  title: Library Management API
+  version: 1.0.0
+servers:
+- description: Production server
+  url: https://api.example.com/v1
+- description: Staging server
+  url: https://staging-api.example.com/v1
+tags:
+- description: Search and manage library books
+  name: Books
+- description: Manage library members
+  name: Members
+- description: "Issue, return, and view borrowed books"
+  name: Loans
+paths:
+  /books:
+    get:
+      description: "Returns a paginated list of books. Optional filters can be used\
+        \ to search by title, author, or availability."
+      operationId: listBooks
+      parameters:
+      - description: Search by book title or author
+        explode: true
+        in: query
+        name: search
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: Filter by availability
+        explode: true
+        in: query
+        name: available
+        required: false
+        schema:
+          type: boolean
+        style: form
+      - explode: true
+        in: query
+        name: page
+        required: false
+        schema:
+          default: 1
+          minimum: 1
+          type: integer
+        style: form
+      - explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          default: 20
+          maximum: 100
+          minimum: 1
+          type: integer
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BookListResponse"
+          description: Books retrieved successfully
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Invalid request
+      summary: List books
+      tags:
+      - Books
+      x-accepts: application/json
+      x-tags:
+      - tag: Books
+    post:
+      operationId: createBook
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BookCreate"
+        required: true
+      responses:
+        "201":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Book"
+          description: Book created successfully
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Invalid request
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Authentication is required or the token is invalid
+        "409":
+          description: A book with the same ISBN already exists
+      security:
+      - BearerAuth: []
+      summary: Create a book
+      tags:
+      - Books
+      x-content-type: application/json
+      x-accepts: application/json
+      x-tags:
+      - tag: Books
+  /books/{bookId}:
+    delete:
+      operationId: deleteBook
+      parameters:
+      - explode: false
+        in: path
+        name: bookId
+        required: true
+        schema:
+          format: uuid
+          type: string
+        style: simple
+      responses:
+        "204":
+          description: Book deleted successfully
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Authentication is required or the token is invalid
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: The requested resource was not found
+        "409":
+          description: Book cannot be deleted while it has an active loan
+      security:
+      - BearerAuth: []
+      summary: Delete a book
+      tags:
+      - Books
+      x-accepts: application/json
+      x-tags:
+      - tag: Books
+    get:
+      operationId: getBook
+      parameters:
+      - explode: false
+        in: path
+        name: bookId
+        required: true
+        schema:
+          format: uuid
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Book"
+          description: Book details
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: The requested resource was not found
+      summary: Get a book by ID
+      tags:
+      - Books
+      x-accepts: application/json
+      x-tags:
+      - tag: Books
+    put:
+      operationId: updateBook
+      parameters:
+      - explode: false
+        in: path
+        name: bookId
+        required: true
+        schema:
+          format: uuid
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BookCreate"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Book"
+          description: Book updated successfully
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Invalid request
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Authentication is required or the token is invalid
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: The requested resource was not found
+      security:
+      - BearerAuth: []
+      summary: Update a book
+      tags:
+      - Books
+      x-content-type: application/json
+      x-accepts: application/json
+      x-tags:
+      - tag: Books
+  /members:
+    post:
+      operationId: createMember
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MemberCreate"
+        required: true
+      responses:
+        "201":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Member"
+          description: Member registered successfully
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Invalid request
+        "409":
+          description: A member with this email already exists
+      summary: Register a member
+      tags:
+      - Members
+      x-content-type: application/json
+      x-accepts: application/json
+      x-tags:
+      - tag: Members
+  /loans:
+    post:
+      operationId: createLoan
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoanCreate"
+        required: true
+      responses:
+        "201":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Loan"
+          description: Loan created successfully
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Invalid request
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Authentication is required or the token is invalid
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: The requested resource was not found
+        "409":
+          description: Book is not currently available
+      security:
+      - BearerAuth: []
+      summary: Borrow a book
+      tags:
+      - Loans
+      x-content-type: application/json
+      x-accepts: application/json
+      x-tags:
+      - tag: Loans
+  /loans/{loanId}/return:
+    post:
+      operationId: returnLoan
+      parameters:
+      - explode: false
+        in: path
+        name: loanId
+        required: true
+        schema:
+          format: uuid
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Loan"
+          description: Book returned successfully
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Authentication is required or the token is invalid
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: The requested resource was not found
+        "409":
+          description: Loan has already been returned
+      security:
+      - BearerAuth: []
+      summary: Return a borrowed book
+      tags:
+      - Loans
+      x-accepts: application/json
+      x-tags:
+      - tag: Loans
+components:
+  responses:
+    BadRequest:
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+      description: Invalid request
+    Unauthorized:
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+      description: Authentication is required or the token is invalid
+    NotFound:
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+      description: The requested resource was not found
+  schemas:
+    Book:
+      example:
+        createdAt: 2000-01-23T04:56:07.000+00:00
+        author: Andrew Hunt
+        isbn: "9780135957059"
+        available: true
+        id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        publishedYear: 1456
+        title: The Pragmatic Programmer
+      properties:
+        id:
+          format: uuid
+          type: string
+        title:
+          example: The Pragmatic Programmer
+          type: string
+        author:
+          example: Andrew Hunt
+          type: string
+        isbn:
+          example: "9780135957059"
+          type: string
+        publishedYear:
+          maximum: 2100
+          minimum: 1400
+          type: integer
+        available:
+          example: true
+          type: boolean
+        createdAt:
+          format: date-time
+          type: string
+      required:
+      - author
+      - available
+      - id
+      - isbn
+      - title
+      type: object
+    BookCreate:
+      example:
+        author: author
+        isbn: isbn
+        publishedYear: 1456
+        title: title
+      properties:
+        title:
+          maxLength: 200
+          minLength: 1
+          type: string
+        author:
+          maxLength: 120
+          minLength: 1
+          type: string
+        isbn:
+          pattern: "^(?:\\d{10}|\\d{13})$"
+          type: string
+        publishedYear:
+          maximum: 2100
+          minimum: 1400
+          type: integer
+      required:
+      - author
+      - isbn
+      - title
+      type: object
+    BookListResponse:
+      example:
+        total: 5
+        limit: 1
+        page: 6
+        items:
+        - createdAt: 2000-01-23T04:56:07.000+00:00
+          author: Andrew Hunt
+          isbn: "9780135957059"
+          available: true
+          id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          publishedYear: 1456
+          title: The Pragmatic Programmer
+        - createdAt: 2000-01-23T04:56:07.000+00:00
+          author: Andrew Hunt
+          isbn: "9780135957059"
+          available: true
+          id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          publishedYear: 1456
+          title: The Pragmatic Programmer
+      properties:
+        items:
+          items:
+            $ref: "#/components/schemas/Book"
+          type: array
+        page:
+          type: integer
+        limit:
+          type: integer
+        total:
+          type: integer
+      required:
+      - items
+      - limit
+      - page
+      - total
+      type: object
+    Member:
+      example:
+        joinedAt: 2000-01-23T04:56:07.000+00:00
+        fullName: fullName
+        id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        email: email
+      properties:
+        id:
+          format: uuid
+          type: string
+        fullName:
+          type: string
+        email:
+          format: email
+          type: string
+        joinedAt:
+          format: date-time
+          type: string
+      required:
+      - email
+      - fullName
+      - id
+      type: object
+    MemberCreate:
+      example:
+        fullName: fullName
+        email: email
+      properties:
+        fullName:
+          maxLength: 120
+          minLength: 2
+          type: string
+        email:
+          format: email
+          type: string
+      required:
+      - email
+      - fullName
+      type: object
+    Loan:
+      example:
+        dueAt: 2000-01-23T04:56:07.000+00:00
+        returnedAt: 2000-01-23T04:56:07.000+00:00
+        id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        borrowedAt: 2000-01-23T04:56:07.000+00:00
+        bookId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        memberId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        status: ACTIVE
+      properties:
+        id:
+          format: uuid
+          type: string
+        bookId:
+          format: uuid
+          type: string
+        memberId:
+          format: uuid
+          type: string
+        borrowedAt:
+          format: date-time
+          type: string
+        dueAt:
+          format: date-time
+          type: string
+        returnedAt:
+          format: date-time
+          nullable: true
+          type: string
+        status:
+          enum:
+          - ACTIVE
+          - RETURNED
+          - OVERDUE
+          type: string
+      required:
+      - bookId
+      - borrowedAt
+      - dueAt
+      - id
+      - memberId
+      - status
+      type: object
+    LoanCreate:
+      example:
+        bookId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        memberId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+      properties:
+        bookId:
+          format: uuid
+          type: string
+        memberId:
+          format: uuid
+          type: string
+      required:
+      - bookId
+      - memberId
+      type: object
+    Error:
+      properties:
+        code:
+          example: VALIDATION_ERROR
+          type: string
+        message:
+          example: The request contains invalid data.
+          type: string
+        details:
+          items:
+            type: string
+          type: array
+      required:
+      - code
+      - message
+      type: object
+  securitySchemes:
+    BearerAuth:
+      bearerFormat: JWT
+      scheme: bearer
+      type: http
