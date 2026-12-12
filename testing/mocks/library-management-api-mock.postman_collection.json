@@ -1,0 +1,266 @@
+{
+  "info" : {
+    "name" : "library-management-api Mock Test Collection",
+    "description" : "Generated from ForgeSphere mock endpoint definitions.",
+    "schema" : "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable" : [ {
+    "key" : "mockBaseUrl",
+    "value" : "https://forgesphere.probestack.io/mock-api/v1/api/private-mocks/mock-501721ab"
+  }, {
+    "key" : "userEmail",
+    "value" : ""
+  }, {
+    "key" : "id",
+    "value" : "sample-id"
+  } ],
+  "item" : [ {
+    "name" : "GET /books",
+    "request" : {
+      "method" : "GET",
+      "header" : [ {
+        "key" : "Accept",
+        "value" : "application/json"
+      }, {
+        "key" : "x-user-email",
+        "value" : "{{userEmail}}"
+      } ],
+      "url" : {
+        "raw" : "{{mockBaseUrl}}/books"
+      }
+    },
+    "response" : [ {
+      "name" : "Mock 200",
+      "code" : 200,
+      "status" : "OK",
+      "header" : [ {
+        "key" : "Content-Type",
+        "value" : "application/json"
+      } ],
+      "body" : "{\"items\":[{\"id\":\"00000000-0000-0000-0000-000000000000\",\"title\":\"The Pragmatic Programmer\",\"author\":\"Andrew Hunt\",\"isbn\":\"9780135957059\",\"publishedYear\":0,\"available\":true,\"createdAt\":\"2024-01-01T00:00:00Z\"}],\"page\":0,\"limit\":0,\"total\":0}"
+    } ]
+  }, {
+    "name" : "POST /books",
+    "request" : {
+      "method" : "POST",
+      "header" : [ {
+        "key" : "Accept",
+        "value" : "application/json"
+      }, {
+        "key" : "Content-Type",
+        "value" : "application/json"
+      }, {
+        "key" : "x-user-email",
+        "value" : "{{userEmail}}"
+      } ],
+      "url" : {
+        "raw" : "{{mockBaseUrl}}/books"
+      },
+      "body" : {
+        "mode" : "raw",
+        "raw" : "{\"title\":\"string\",\"author\":\"string\",\"isbn\":\"string\",\"publishedYear\":0}",
+        "options" : {
+          "raw" : {
+            "language" : "json"
+          }
+        }
+      }
+    },
+    "response" : [ {
+      "name" : "Mock 201",
+      "code" : 201,
+      "status" : "OK",
+      "header" : [ {
+        "key" : "Content-Type",
+        "value" : "application/json"
+      } ],
+      "body" : "{\"id\":\"00000000-0000-0000-0000-000000000000\",\"title\":\"The Pragmatic Programmer\",\"author\":\"Andrew Hunt\",\"isbn\":\"9780135957059\",\"publishedYear\":0,\"available\":true,\"createdAt\":\"2024-01-01T00:00:00Z\"}"
+    } ]
+  }, {
+    "name" : "GET /books/{bookId}",
+    "request" : {
+      "method" : "GET",
+      "header" : [ {
+        "key" : "Accept",
+        "value" : "application/json"
+      }, {
+        "key" : "x-user-email",
+        "value" : "{{userEmail}}"
+      } ],
+      "url" : {
+        "raw" : "{{mockBaseUrl}}/books/{bookId}"
+      }
+    },
+    "response" : [ {
+      "name" : "Mock 200",
+      "code" : 200,
+      "status" : "OK",
+      "header" : [ {
+        "key" : "Content-Type",
+        "value" : "application/json"
+      } ],
+      "body" : "{\"id\":\"00000000-0000-0000-0000-000000000000\",\"title\":\"The Pragmatic Programmer\",\"author\":\"Andrew Hunt\",\"isbn\":\"9780135957059\",\"publishedYear\":0,\"available\":true,\"createdAt\":\"2024-01-01T00:00:00Z\"}"
+    } ]
+  }, {
+    "name" : "PUT /books/{bookId}",
+    "request" : {
+      "method" : "PUT",
+      "header" : [ {
+        "key" : "Accept",
+        "value" : "application/json"
+      }, {
+        "key" : "Content-Type",
+        "value" : "application/json"
+      }, {
+        "key" : "x-user-email",
+        "value" : "{{userEmail}}"
+      } ],
+      "url" : {
+        "raw" : "{{mockBaseUrl}}/books/{bookId}"
+      },
+      "body" : {
+        "mode" : "raw",
+        "raw" : "{\"title\":\"string\",\"author\":\"string\",\"isbn\":\"string\",\"publishedYear\":0}",
+        "options" : {
+          "raw" : {
+            "language" : "json"
+          }
+        }
+      }
+    },
+    "response" : [ {
+      "name" : "Mock 200",
+      "code" : 200,
+      "status" : "OK",
+      "header" : [ {
+        "key" : "Content-Type",
+        "value" : "application/json"
+      } ],
+      "body" : "{\"id\":\"00000000-0000-0000-0000-000000000000\",\"title\":\"The Pragmatic Programmer\",\"author\":\"Andrew Hunt\",\"isbn\":\"9780135957059\",\"publishedYear\":0,\"available\":true,\"createdAt\":\"2024-01-01T00:00:00Z\"}"
+    } ]
+  }, {
+    "name" : "DELETE /books/{bookId}",
+    "request" : {
+      "method" : "DELETE",
+      "header" : [ {
+        "key" : "Accept",
+        "value" : "application/json"
+      }, {
+        "key" : "x-user-email",
+        "value" : "{{userEmail}}"
+      } ],
+      "url" : {
+        "raw" : "{{mockBaseUrl}}/books/{bookId}"
+      }
+    },
+    "response" : [ {
+      "name" : "Mock 204",
+      "code" : 204,
+      "status" : "OK",
+      "header" : [ {
+        "key" : "Content-Type",
+        "value" : "application/json"
+      } ],
+      "body" : "{}"
+    } ]
+  }, {
+    "name" : "POST /members",
+    "request" : {
+      "method" : "POST",
+      "header" : [ {
+        "key" : "Accept",
+        "value" : "application/json"
+      }, {
+        "key" : "Content-Type",
+        "value" : "application/json"
+      }, {
+        "key" : "x-user-email",
+        "value" : "{{userEmail}}"
+      } ],
+      "url" : {
+        "raw" : "{{mockBaseUrl}}/members"
+      },
+      "body" : {
+        "mode" : "raw",
+        "raw" : "{\"fullName\":\"string\",\"email\":\"user@example.com\"}",
+        "options" : {
+          "raw" : {
+            "language" : "json"
+          }
+        }
+      }
+    },
+    "response" : [ {
+      "name" : "Mock 201",
+      "code" : 201,
+      "status" : "OK",
+      "header" : [ {
+        "key" : "Content-Type",
+        "value" : "application/json"
+      } ],
+      "body" : "{\"id\":\"00000000-0000-0000-0000-000000000000\",\"fullName\":\"string\",\"email\":\"user@example.com\",\"joinedAt\":\"2024-01-01T00:00:00Z\"}"
+    } ]
+  }, {
+    "name" : "POST /loans",
+    "request" : {
+      "method" : "POST",
+      "header" : [ {
+        "key" : "Accept",
+        "value" : "application/json"
+      }, {
+        "key" : "Content-Type",
+        "value" : "application/json"
+      }, {
+        "key" : "x-user-email",
+        "value" : "{{userEmail}}"
+      } ],
+      "url" : {
+        "raw" : "{{mockBaseUrl}}/loans"
+      },
+      "body" : {
+        "mode" : "raw",
+        "raw" : "{\"bookId\":\"00000000-0000-0000-0000-000000000000\",\"memberId\":\"00000000-0000-0000-0000-000000000000\"}",
+        "options" : {
+          "raw" : {
+            "language" : "json"
+          }
+        }
+      }
+    },
+    "response" : [ {
+      "name" : "Mock 201",
+      "code" : 201,
+      "status" : "OK",
+      "header" : [ {
+        "key" : "Content-Type",
+        "value" : "application/json"
+      } ],
+      "body" : "{\"id\":\"00000000-0000-0000-0000-000000000000\",\"bookId\":\"00000000-0000-0000-0000-000000000000\",\"memberId\":\"00000000-0000-0000-0000-000000000000\",\"borrowedAt\":\"2024-01-01T00:00:00Z\",\"dueAt\":\"2024-01-01T00:00:00Z\",\"returnedAt\":\"2024-01-01T00:00:00Z\",\"status\":\"ACTIVE\"}"
+    } ]
+  }, {
+    "name" : "POST /loans/{loanId}/return",
+    "request" : {
+      "method" : "POST",
+      "header" : [ {
+        "key" : "Accept",
+        "value" : "application/json"
+      }, {
+        "key" : "x-user-email",
+        "value" : "{{userEmail}}"
+      } ],
+      "url" : {
+        "raw" : "{{mockBaseUrl}}/loans/{loanId}/return"
+      }
+    },
+    "response" : [ {
+      "name" : "Mock 200",
+      "code" : 200,
+      "status" : "OK",
+      "header" : [ {
+        "key" : "Content-Type",
+        "value" : "application/json"
+      } ],
+      "body" : "{\"id\":\"00000000-0000-0000-0000-000000000000\",\"bookId\":\"00000000-0000-0000-0000-000000000000\",\"memberId\":\"00000000-0000-0000-0000-000000000000\",\"borrowedAt\":\"2024-01-01T00:00:00Z\",\"dueAt\":\"2024-01-01T00:00:00Z\",\"returnedAt\":\"2024-01-01T00:00:00Z\",\"status\":\"ACTIVE\"}"
+    } ]
+  } ]
+}
