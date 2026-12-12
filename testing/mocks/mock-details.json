@@ -1,0 +1,174 @@
+{
+  "artifactId" : "library-management-api",
+  "resourceId" : "6b1cec8aa6c2305e5c525bd1",
+  "generatedAt" : "2026-12-12T10:22:51.176114745Z",
+  "mock" : {
+    "id" : "fd10a4ec-a61b-4897-af53-598a73c7fdca",
+    "microserviceId" : null,
+    "specMetadataId" : "6b1d1fae54ef9423c46a5da5",
+    "apiSpecName" : "Library Management API",
+    "name" : "mock-library-management-api",
+    "mockServiceName" : "mock-library-management-api",
+    "mockServerUrl" : "https://forgesphere.probestack.io/mock-api/v1/api/private-mocks/mock-501721ab",
+    "mockUrl" : "mock-501721ab",
+    "isPrivate" : true,
+    "delayMs" : 0,
+    "responseLatencyMs" : 0,
+    "requestCount" : 0,
+    "createdAt" : "2026-12-12T10:19:57.792Z",
+    "updatedAt" : "2026-12-12T10:19:57.824Z"
+  },
+  "endpoints" : [ {
+    "id" : "9ec2b193-6dab-488d-bb39-a1232d061ebf",
+    "isActive" : true,
+    "request" : {
+      "method" : "GET",
+      "path" : "/books",
+      "bodySample" : null,
+      "validationMode" : "NONE",
+      "validationSchema" : null,
+      "validateMethod" : true
+    },
+    "response" : {
+      "status" : 200,
+      "headers" : {
+        "Content-Type" : "application/json"
+      },
+      "body" : "{\"items\":[{\"id\":\"00000000-0000-0000-0000-000000000000\",\"title\":\"The Pragmatic Programmer\",\"author\":\"Andrew Hunt\",\"isbn\":\"9780135957059\",\"publishedYear\":0,\"available\":true,\"createdAt\":\"2024-01-01T00:00:00Z\"}],\"page\":0,\"limit\":0,\"total\":0}",
+      "delayMs" : 0
+    }
+  }, {
+    "id" : "0024b1a3-41b7-4138-87a0-1cdba1bde30e",
+    "isActive" : true,
+    "request" : {
+      "method" : "POST",
+      "path" : "/books",
+      "bodySample" : "{\"title\":\"string\",\"author\":\"string\",\"isbn\":\"string\",\"publishedYear\":0}",
+      "validationMode" : "NONE",
+      "validationSchema" : null,
+      "validateMethod" : true
+    },
+    "response" : {
+      "status" : 201,
+      "headers" : {
+        "Content-Type" : "application/json"
+      },
+      "body" : "{\"id\":\"00000000-0000-0000-0000-000000000000\",\"title\":\"The Pragmatic Programmer\",\"author\":\"Andrew Hunt\",\"isbn\":\"9780135957059\",\"publishedYear\":0,\"available\":true,\"createdAt\":\"2024-01-01T00:00:00Z\"}",
+      "delayMs" : 0
+    }
+  }, {
+    "id" : "a203b757-ffd2-4e17-aa13-ca3f06e712ae",
+    "isActive" : true,
+    "request" : {
+      "method" : "GET",
+      "path" : "/books/{bookId}",
+      "bodySample" : null,
+      "validationMode" : "NONE",
+      "validationSchema" : null,
+      "validateMethod" : true
+    },
+    "response" : {
+      "status" : 200,
+      "headers" : {
+        "Content-Type" : "application/json"
+      },
+      "body" : "{\"id\":\"00000000-0000-0000-0000-000000000000\",\"title\":\"The Pragmatic Programmer\",\"author\":\"Andrew Hunt\",\"isbn\":\"9780135957059\",\"publishedYear\":0,\"available\":true,\"createdAt\":\"2024-01-01T00:00:00Z\"}",
+      "delayMs" : 0
+    }
+  }, {
+    "id" : "ffadcb29-acf0-4cf4-933f-14bdd45aa161",
+    "isActive" : true,
+    "request" : {
+      "method" : "PUT",
+      "path" : "/books/{bookId}",
+      "bodySample" : "{\"title\":\"string\",\"author\":\"string\",\"isbn\":\"string\",\"publishedYear\":0}",
+      "validationMode" : "NONE",
+      "validationSchema" : null,
+      "validateMethod" : true
+    },
+    "response" : {
+      "status" : 200,
+      "headers" : {
+        "Content-Type" : "application/json"
+      },
+      "body" : "{\"id\":\"00000000-0000-0000-0000-000000000000\",\"title\":\"The Pragmatic Programmer\",\"author\":\"Andrew Hunt\",\"isbn\":\"9780135957059\",\"publishedYear\":0,\"available\":true,\"createdAt\":\"2024-01-01T00:00:00Z\"}",
+      "delayMs" : 0
+    }
+  }, {
+    "id" : "b4f85600-58e8-4717-8f97-2dee532f5ac9",
+    "isActive" : true,
+    "request" : {
+      "method" : "DELETE",
+      "path" : "/books/{bookId}",
+      "bodySample" : null,
+      "validationMode" : "NONE",
+      "validationSchema" : null,
+      "validateMethod" : true
+    },
+    "response" : {
+      "status" : 204,
+      "headers" : {
+        "Content-Type" : "application/json"
+      },
+      "body" : "{}",
+      "delayMs" : 0
+    }
+  }, {
+    "id" : "d25ff81a-c367-41c5-a23c-4d9ca8c48f9e",
+    "isActive" : true,
+    "request" : {
+      "method" : "POST",
+      "path" : "/members",
+      "bodySample" : "{\"fullName\":\"string\",\"email\":\"user@example.com\"}",
+      "validationMode" : "NONE",
+      "validationSchema" : null,
+      "validateMethod" : true
+    },
+    "response" : {
+      "status" : 201,
+      "headers" : {
+        "Content-Type" : "application/json"
+      },
+      "body" : "{\"id\":\"00000000-0000-0000-0000-000000000000\",\"fullName\":\"string\",\"email\":\"user@example.com\",\"joinedAt\":\"2024-01-01T00:00:00Z\"}",
+      "delayMs" : 0
+    }
+  }, {
+    "id" : "a3153860-346b-4365-b0b3-2dd1ba9ba6fb",
+    "isActive" : true,
+    "request" : {
+      "method" : "POST",
+      "path" : "/loans",
+      "bodySample" : "{\"bookId\":\"00000000-0000-0000-0000-000000000000\",\"memberId\":\"00000000-0000-0000-0000-000000000000\"}",
+      "validationMode" : "NONE",
+      "validationSchema" : null,
+      "validateMethod" : true
+    },
+    "response" : {
+      "status" : 201,
+      "headers" : {
+        "Content-Type" : "application/json"
+      },
+      "body" : "{\"id\":\"00000000-0000-0000-0000-000000000000\",\"bookId\":\"00000000-0000-0000-0000-000000000000\",\"memberId\":\"00000000-0000-0000-0000-000000000000\",\"borrowedAt\":\"2024-01-01T00:00:00Z\",\"dueAt\":\"2024-01-01T00:00:00Z\",\"returnedAt\":\"2024-01-01T00:00:00Z\",\"status\":\"ACTIVE\"}",
+      "delayMs" : 0
+    }
+  }, {
+    "id" : "0dfc2a86-a589-4d38-b1cc-49df3fdfbc0f",
+    "isActive" : true,
+    "request" : {
+      "method" : "POST",
+      "path" : "/loans/{loanId}/return",
+      "bodySample" : null,
+      "validationMode" : "NONE",
+      "validationSchema" : null,
+      "validateMethod" : true
+    },
+    "response" : {
+      "status" : 200,
+      "headers" : {
+        "Content-Type" : "application/json"
+      },
+      "body" : "{\"id\":\"00000000-0000-0000-0000-000000000000\",\"bookId\":\"00000000-0000-0000-0000-000000000000\",\"memberId\":\"00000000-0000-0000-0000-000000000000\",\"borrowedAt\":\"2024-01-01T00:00:00Z\",\"dueAt\":\"2024-01-01T00:00:00Z\",\"returnedAt\":\"2024-01-01T00:00:00Z\",\"status\":\"ACTIVE\"}",
+      "delayMs" : 0
+    }
+  } ]
+}
